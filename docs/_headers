@@ -1,3 +1,8 @@
 # Keep the production Pages hostname out of search results without blocking the custom domain.
 https://nepc-website.pages.dev/*
   X-Robots-Tag: noindex
+
+# Link-only TV graphics: keep out of search, refresh quickly after an image swap.
+/tv/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: public, max-age=300, must-revalidate

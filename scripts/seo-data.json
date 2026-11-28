@@ -116,5 +116,11 @@
     "description": "A six-week NEPC Middleton program (Jan. 4 to Feb. 8) to help 3.0 players reach 3.5: clinics, guided drilling, video analysis and a final assessment. 8 spots.",
     "h1": "Pathway to 3.5",
     "unlisted": true
+  },
+  "/tv/middleton/": {
+    "title": "NEPC Middleton Memberships",
+    "description": "Pink, Blue and Burgundy memberships at New England Pickleball Club Middleton.",
+    "h1": "NEPC Middleton Memberships",
+    "unlisted": true
   }
 }
