@@ -110,5 +110,10 @@
   "/gift-cards/": {
     "title": "NEPC Gift Cards | New England Pickleball Club",
     "description": "Give a little more play with an NEPC gift card. Visit the existing New England Pickleball Club online shop to choose your gift."
+  },
+  "/pathway-to-3-5/": {
+    "title": "Pathway to 3.5: Six-Week Player Development Series | NEPC Middleton",
+    "description": "A six-week NEPC Middleton program (Jan. 4 to Feb. 8) to help 3.0 players reach 3.5: clinics, guided drilling, video analysis and a final assessment. 8 spots.",
+    "h1": "Pathway to 3.5"
   }
 }
