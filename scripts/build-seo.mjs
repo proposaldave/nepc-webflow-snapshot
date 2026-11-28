@@ -24,7 +24,8 @@ for (const file of pages) {
   const url = origin + route;
   const copy = metadata[route];
   if (!copy) throw new Error(`Missing approved metadata for ${route}`);
-  urls.push(url);
+  // Unlisted pages (link-only) stay out of the sitemap and carry noindex.
+  if (!copy.unlisted) urls.push(url);
   html = html.replace(/<!-- nepc-seo:start -->[\s\S]*?<!-- nepc-seo:end -->/g, '');
   html = html.replace(/<link\b[^>]*rel="canonical"[^>]*>/gi, '');
   html = html.replace(/<meta\b[^>]*(?:property|name)="og:url"[^>]*>/gi, '');
@@ -41,7 +42,8 @@ for (const file of pages) {
   }
   const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c');
   const tags = `<meta name="description" content="${escape(copy.description)}"><meta property="og:type" content="website"><meta property="og:title" content="${escape(copy.title)}"><meta property="og:description" content="${escape(copy.description)}"><meta property="og:image" content="${socialImage}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escape(copy.title)}"><meta name="twitter:description" content="${escape(copy.description)}"><meta name="twitter:image" content="${socialImage}">`;
-  const block = `<!-- nepc-seo:start --><link rel="canonical" href="${escape(url)}"><meta property="og:url" content="${escape(url)}">${tags}<script type="application/ld+json">${json}</script><!-- nepc-seo:end -->`;
+  const robots = copy.unlisted ? '<meta name="robots" content="noindex, nofollow">' : '';
+  const block = `<!-- nepc-seo:start -->${robots}<link rel="canonical" href="${escape(url)}"><meta property="og:url" content="${escape(url)}">${tags}<script type="application/ld+json">${json}</script><!-- nepc-seo:end -->`;
   html = html.replace('</head>', block + '</head>');
   writeFileSync(file, html);
 }
