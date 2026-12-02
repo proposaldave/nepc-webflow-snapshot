@@ -15,8 +15,13 @@ const sitemap = readFileSync(join(root, 'dist/sitemap.xml'), 'utf8');
 for (const [route, values] of Object.entries(copy)) {
   const relative = `dist${route}index.html`;
   const html = readFileSync(join(root, relative), 'utf8');
-  assert.equal((html.match(/<h1\b/gi) || []).length, 1, `${route}: H1 count`);
-  if (values.h1) assert.equal(text(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)[1]), values.h1, `${route}: descriptive H1 must remain separate from the display slogan`);
+  // The existing TV route intentionally displays a single graphic, without site chrome.
+  const imageDisplay = route === '/tv/middleton/';
+  if (imageDisplay) assert(values.unlisted && html.includes('src="/tv/middleton.png"'), 'TV display stays unlisted and retains its graphic');
+  else {
+    assert.equal((html.match(/<h1\b/gi) || []).length, 1, `${route}: H1 count`);
+    if (values.h1) assert.equal(text(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)[1]), values.h1, `${route}: descriptive H1 must remain separate from the display slogan`);
+  }
   assert.equal((html.match(/rel="canonical"/g) || []).length, 1, `${route}: canonical count`);
   assert(html.includes(`href="https://newenglandpickleball.com${route}"`), `${route}: canonical host`);
   const title = decode(html.match(/<title>(.*?)<\/title>/s)[1]);
@@ -25,9 +30,9 @@ for (const [route, values] of Object.entries(copy)) {
   const description = decode(html.match(/<meta name="description" content="([^"]*)"/)[1]);
   assert.equal(description, values.description);
   assert(!seenDescriptions.has(description), `${route}: duplicate description`); seenDescriptions.add(description);
-  assert(sitemap.includes(`<loc>https://newenglandpickleball.com${route}</loc>`));
-  assert(html.includes('tel:+19783073820') && html.includes('tel:+16039451139'), `${route}: footer phone links`);
-  assert(!/<meta[^>]*noindex/i.test(html), `${route}: accidental noindex`);
+  assert.equal(sitemap.includes(`<loc>https://newenglandpickleball.com${route}</loc>`), !values.unlisted, `${route}: sitemap follows indexability`);
+  if (!imageDisplay) assert(html.includes('tel:+19783073820') && html.includes('tel:+16039451139'), `${route}: footer phone links`);
+  assert.equal(/<meta[^>]*noindex/i.test(html), !!values.unlisted, `${route}: robots follow indexability`);
   const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
   assert(schema['@graph'].some(n => n['@type'] === 'Organization'));
   assert(!schema['@graph'].some(n => ['Review', 'AggregateRating'].includes(n['@type'])));
@@ -42,7 +47,7 @@ for (const [route, values] of Object.entries(copy)) {
     assert(text(html).includes(q.name), `${route}: FAQ question not in page`);
     assert(text(html).includes(q.acceptedAnswer.text), `${route}: FAQ answer not in page`);
   }
-  if (!['/middleton/', '/rye/', '/founder-story/', '/gift-cards/'].includes(route)) {
+  if (!values.unlisted && !['/middleton/', '/rye/', '/founder-story/', '/gift-cards/'].includes(route)) {
     const before = execFileSync('git', ['show', `4072e90:${relative}`], { cwd: root, encoding: 'utf8', maxBuffer: 5e6 });
     const expectedDestinations = new Set(protectedLinks(before));
     // Gift promotions now open the redesigned internal landing page. The
@@ -70,14 +75,27 @@ for (const [route, values] of Object.entries(copy)) {
       ]) expectedDestinations.add(destination);
     }
     assert.deepEqual([...new Set(protectedLinks(html))].sort(), [...expectedDestinations].sort(), `${route}: booking/shop destinations changed`);
-    // Approved current annual prices plus the owner-provided Pink launch offer.
-    // Prices repeat in tier summaries, expanded Pink details and comparison.
+    // Current published plan prices. Monthly equivalents use annual / 12,
+    // rounded to whole dollars; the annual totals remain the actual charges.
+    const monthlyEquivalent = annual => `$${Math.round(annual / 12)}`;
     const expectedPrices = route === '/membership/' ? [
-      '$149', '$79', '$800', '$640', '$600', '$480', '$8.00', '$3,500', '$3,300',
-      '$149', '$79', '$8', '$0', '$0',
-      '$149', '$800', '$600', '$3,500', '$640', '$480', '$3,300', '$8', '$0', '$8.00', '$79'
+      '$0', '$8', '$149', '$79', '$8',
+      monthlyEquivalent(800), '$800', '$700', monthlyEquivalent(700),
+      monthlyEquivalent(600), '$600', '$500', monthlyEquivalent(500), '$8',
+      monthlyEquivalent(3400), '$3,400', '$0',
+      '$149', '$79', '$0', '$0', '$8', '$0', '$8',
+      '$149', '$800', '$600', '$3,400', '$700', '$500',
+      '$8', '$0', '$8', '$8.00', '$0', '$0', '$149', '$12', '$16'
     ] : text(before).match(/\$[\d,.]+/g);
     assert.deepEqual(text(html).match(/\$[\d,.]+/g), expectedPrices, `${route}: prices changed`);
+    if (route === '/membership/') {
+      for (const annual of ['$800', '$600', '$3,400']) {
+        assert(text(html).includes(`${annual} billed annually`), `${annual}: annual billing must be visible`);
+      }
+      assert(text(html).includes('Month to month. Cancel any time.'), 'Pink retains monthly billing');
+      assert(text(html).includes('monthly equivalents, rounded to the nearest dollar'), 'Annual equivalents must explain rounding');
+      assert(text(html).includes('full year paid upfront'), 'Annual equivalents must explain payment timing');
+    }
     if (route.startsWith('/legal-pages/')) {
       assert.equal(text(html.match(/<main\b[\s\S]*?<\/main>/)[0]), text(before.match(/<main\b[\s\S]*?<\/main>/)[0]).replace("[insert email]", "Middleton@Nepclub.com "), `${route}: legal wording changed`);
     }
