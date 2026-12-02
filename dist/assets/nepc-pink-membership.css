@@ -169,3 +169,10 @@
 .mp-pink-anyone h3 { font-size:17px; color:var(--pink-ink,#94184e); }
 .mp-pink-anyone p { font-size:13px; }
 .mp-pink-anyone li { font-size:12px; }
+
+.mp-club-prices--monthly { grid-template-columns:1fr; gap:14px; }
+.mp-price .mp-about { font-size:14px; font-weight:600; }
+.mp-price span { font-size:14px; }
+.mp-tier .mp-year-line { margin:4px 0 0; font-size:15px; line-height:1.4; color:#fff !important; font-weight:600; opacity:1 !important; }
+.mp-tier .mp-year-line--burgundy { margin-top:8px; text-align:right; }
+.mp-club-prices--monthly .mp-partner { font-size:14px; }
