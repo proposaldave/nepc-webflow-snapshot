@@ -186,7 +186,7 @@
 .nepc-membership .mp-tier .mp-year-line { margin-top:6px; font-size:12px; line-height:1.4; color:var(--t-soft) !important; }
 .nepc-membership .mp-tier .mp-year-line strong { font-weight:750; color:var(--t-fg); }
 .nepc-membership .mp-tiers--pink-launch .mp-club-price .mp-partner { margin-top:9px; font-size:11px; line-height:1.5; }
-.nepc-membership .mp-billing-note { max-width:1120px; margin-bottom:16px; color:var(--home-muted); font-size:11px; line-height:1.5; }
+.nepc-membership .mp-billing-note { max-width:1120px; margin:0 auto 16px; color:var(--home-muted); font-size:11px; line-height:1.5; }
 .nepc-membership .mp-tiers--pink-launch .mp-tier-heading { flex-wrap:wrap; }
 .nepc-membership .mp-tiers--pink-launch .mp-tier-heading > .mp-price { margin-left:auto; }
 .nepc-membership .mp-tiers--pink-launch .mp-club-price .mp-price { display:flex; flex-wrap:wrap; align-items:baseline; column-gap:3px; }
