@@ -100,7 +100,7 @@
       path.style.strokeDashoffset = String(length * (1 - clamp(q)));
       ball.setAttribute('cx', point.x.toFixed(2));
       ball.setAttribute('cy', point.y.toFixed(2));
-      var text = p < .22 ? (block ? 'Hard ball in' : 'Low ball in') : p < .3 ? 'Paddle contact' : p < 1 ? (block ? 'Soft block' : 'Soft drop') : 'Soft landing';
+      var text = p < .22 ? (block ? 'Hard ball in' : 'Low ball in') : p < .3 ? 'Paddle contact' : p < 1 ? (block ? 'Soft block' : 'Soft drop') : (block ? 'Low bounce' : 'Soft landing');
       if (still) text = block ? 'Hard ball → soft block' : 'Low ball → soft drop';
       if (phase && text !== previousPhase) { phase.textContent = text; previousPhase = text; }
     });
