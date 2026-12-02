@@ -176,3 +176,6 @@
 .mp-tier .mp-year-line { margin:4px 0 0; font-size:14px; line-height:1.4; color:#fff !important; font-weight:500; opacity:1 !important; }
 .mp-tier .mp-year-line--burgundy { margin-top:8px; text-align:right; }
 .mp-club-prices--monthly .mp-partner { font-size:14px; }
+
+.mp-fine-mark { font-size:.6em; margin-left:1px; }
+.mp-hero-fine { margin:8px 0 0; font-size:12px; line-height:1.4; color:#5b6b7c; }
