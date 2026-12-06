@@ -122,5 +122,11 @@
     "description": "Pink, Blue and Burgundy memberships at New England Pickleball Club Middleton.",
     "h1": "NEPC Middleton Memberships",
     "unlisted": true
+  },
+  "/tv/rye/": {
+    "title": "NEPC Rye Memberships",
+    "description": "Pink, Blue and Burgundy memberships at New England Pickleball Club Rye.",
+    "h1": "NEPC Rye Memberships",
+    "unlisted": true
   }
 }
