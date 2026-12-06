@@ -18,31 +18,65 @@ body{position:relative}
 <script>
 // TV slideshow for NEPC Rye.
 // To add a slide: upload the image to /tv/ and add one line to this list.
+// The TV picks up changes to this list by itself within about 5 minutes.
 var SLIDES = [
   { src: '/tv/rye-memberships-2026-12-06c.png', alt: 'New England Pickleball Club Rye memberships: Pink $149 a month, Blue $600 a year, Burgundy $3,400 a year. Details and join at newenglandpickleball.com/membership' },
   { src: '/tv/rye-pays-for-itself-2026-12-06b.png', alt: 'Play about 3 hours a week? A membership pays for itself. About 3 hours a week: buy Blue. 7 or more Pink plays a month: buy Pink. 6.75 or more hours a week: buy Burgundy. Details and join at newenglandpickleball.com/membership' },
 ];
 var SECONDS_PER_SLIDE = 15;
-var RELOAD_MINUTES = 30;
+var CHECK_MINUTES = 5;
 
-var imgs = SLIDES.map(function (s, i) {
-  var im = document.createElement('img');
-  im.className = 's' + (i === 0 ? ' on' : '');
-  im.src = s.src;
-  im.alt = s.alt;
-  document.body.appendChild(im);
-  return im;
-});
-var cur = 0;
-if (imgs.length > 1) {
-  setInterval(function () {
-    imgs[cur].classList.remove('on');
-    cur = (cur + 1) % imgs.length;
-    imgs[cur].classList.add('on');
-  }, SECONDS_PER_SLIDE * 1000);
+var imgs = [], cur = 0, timer = null;
+function build(list) {
+  imgs.forEach(function (im) { im.remove(); });
+  imgs = list.map(function (s, i) {
+    var im = document.createElement('img');
+    im.className = 's' + (i === 0 ? ' on' : '');
+    im.src = s.src;
+    im.alt = s.alt;
+    document.body.appendChild(im);
+    return im;
+  });
+  cur = 0;
+  if (timer) clearInterval(timer);
+  timer = null;
+  if (imgs.length > 1) {
+    timer = setInterval(function () {
+      imgs[cur].classList.remove('on');
+      cur = (cur + 1) % imgs.length;
+      imgs[cur].classList.add('on');
+    }, SECONDS_PER_SLIDE * 1000);
+  }
 }
-// Reload by itself so new slides show up without anyone touching the TV.
-setTimeout(function () { location.reload(); }, RELOAD_MINUTES * 60 * 1000);
+build(SLIDES);
+
+// Every few minutes, check the live page for a new slide list and swap it in
+// without reloading, so the TV stays full screen and nobody has to touch it.
+var current = JSON.stringify(SLIDES);
+function checkForUpdates() {
+  fetch(location.pathname + '?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.text() : null; })
+    .then(function (html) {
+      if (!html) return;
+      var m = html.match(/var SLIDES = (\[[\s\S]*?\]);/);
+      if (!m) return;
+      var next;
+      try { next = Function('"use strict";return (' + m[1] + ');')(); } catch (e) { return; }
+      if (!Array.isArray(next) || !next.length) return;
+      var nextStr = JSON.stringify(next);
+      if (nextStr === current) return;
+      // Preload the new images first so the screen never goes blank.
+      var left = next.length, failed = false;
+      next.forEach(function (s) {
+        var t = new Image();
+        t.onload = function () { if (--left === 0 && !failed) { current = nextStr; build(next); } };
+        t.onerror = function () { failed = true; };
+        t.src = s.src;
+      });
+    })
+    .catch(function () {});
+}
+setInterval(checkForUpdates, CHECK_MINUTES * 60 * 1000);
 // Full screen on any click or remote OK press; hide the note once full screen.
 (function () {
   var note = document.getElementById('fs-note');
