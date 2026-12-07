@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEPC Middleton Pro Shop TV</title>
+<style>
+html,body{margin:0;width:100%;height:100%;background:#000;overflow:hidden;cursor:none}
+body{position:relative}
+.s{position:absolute;inset:0;width:100vw;height:100vh;object-fit:contain;display:block;opacity:0;transition:opacity .8s ease}
+.s.on{opacity:1}
+#fs-note{position:fixed;right:18px;bottom:16px;z-index:2;padding:8px 14px;border-radius:8px;background:rgba(0,0,0,.65);color:#fff;font:600 16px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;pointer-events:none}
+#fs-note.hide{display:none}
+</style>
+<!-- nepc-seo:start --><meta name="robots" content="noindex, nofollow"><link rel="canonical" href="https://newenglandpickleball.com/tv/middleton-pro-shop/"><meta property="og:url" content="https://newenglandpickleball.com/tv/middleton-pro-shop/"><meta name="description" content="Pink, Blue and Burgundy memberships at New England Pickleball Club Middleton."><meta property="og:type" content="website"><meta property="og:title" content="NEPC Middleton Pro Shop TV"><meta property="og:description" content="Pink, Blue and Burgundy memberships at New England Pickleball Club Middleton."><meta property="og:image" content="https://cdn.prod.website-files.com/67d7a7154f2e71cc1081b1bf/685ec6c781d18bf59383025a_NEPC%20-%20OpenGraph.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="NEPC Middleton Pro Shop TV"><meta name="twitter:description" content="Pink, Blue and Burgundy memberships at New England Pickleball Club Middleton."><meta name="twitter:image" content="https://cdn.prod.website-files.com/67d7a7154f2e71cc1081b1bf/685ec6c781d18bf59383025a_NEPC%20-%20OpenGraph.jpg"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://newenglandpickleball.com/#organization","name":"New England Pickleball Club","url":"https://newenglandpickleball.com/","logo":"https://newenglandpickleball.com/assets/cdn.prod.website-files.com/67d7a7154f2e71cc1081b1bf/67d7cef66ded173bdc7deee3_NEPC%20Logo.svg","sameAs":["https://www.facebook.com/nepclub","https://www.instagram.com/nep_club/","https://www.youtube.com/@nep_club"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://newenglandpickleball.com/"},{"@type":"ListItem","position":2,"name":"NEPC Middleton Pro Shop TV","item":"https://newenglandpickleball.com/tv/middleton-pro-shop/"}]}]}</script><!-- nepc-seo:end --></head>
+<body>
+<div id="fs-note">Press the center button on the remote for full screen</div>
+<script>
+// TV slideshow for the NEPC Middleton Pro Shop TV.
+// To add a slide: upload the image to /tv/ and add one line to this list.
+// The TV picks up changes to this list by itself within about 5 minutes.
+var SLIDES = [
+  // Optional: from / until (YYYY-MM-DD, inclusive) limit the dates a slide shows.
+  { src: '/tv/middleton-memberships-pinkfriday-2026-12-02.png', until: '2026-12-10', alt: 'New England Pickleball Club Middleton memberships: Pink $149 a month, Blue $800 a year, Burgundy $3,400 a year. Buy Pink before December 10 and use PINKFRIDAY to skip the $79 join fee. Details and join at newenglandpickleball.com/membership' },
+  { src: '/tv/middleton-memberships-2026-12-07.png', from: '2026-12-11', alt: 'New England Pickleball Club Middleton memberships: Pink $149 a month, Blue $800 a year, Burgundy $3,400 a year. Details and join at newenglandpickleball.com/membership' },
+  { src: '/tv/middleton-pays-for-itself-2026-12-03.png', alt: 'Play more than about 1.75 hours a week? A membership pays for itself. About 1.75 hours a week: buy Blue. 5 or more Pink plays a month: buy Pink. 6.5 or more hours a week: buy Burgundy. Details and join at newenglandpickleball.com/membership' },
+];
+var SECONDS_PER_SLIDE = 15;
+var CHECK_MINUTES = 5;
+
+var imgs = [], cur = 0, timer = null;
+function build(list) {
+  imgs.forEach(function (im) { im.remove(); });
+  imgs = list.map(function (s, i) {
+    var im = document.createElement('img');
+    im.className = 's' + (i === 0 ? ' on' : '');
+    im.src = s.src;
+    im.alt = s.alt;
+    document.body.appendChild(im);
+    return im;
+  });
+  cur = 0;
+  if (timer) clearInterval(timer);
+  timer = null;
+  if (imgs.length > 1) {
+    timer = setInterval(function () {
+      imgs[cur].classList.remove('on');
+      cur = (cur + 1) % imgs.length;
+      imgs[cur].classList.add('on');
+    }, SECONDS_PER_SLIDE * 1000);
+  }
+}
+function today() {
+  var d = new Date();
+  return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+}
+function active(list) {
+  var t = today();
+  var a = list.filter(function (s) { return (!s.from || t >= s.from) && (!s.until || t <= s.until); });
+  return a.length ? a : list;
+}
+var shown = JSON.stringify(active(SLIDES));
+build(active(SLIDES));
+
+// Every few minutes, check the live page for a new slide list and swap it in
+// without reloading, so the TV stays full screen and nobody has to touch it.
+function checkForUpdates() {
+  fetch(location.pathname + '?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.text() : null; })
+    .then(function (html) {
+      if (!html) return;
+      var m = html.match(/var SLIDES = (\[[\s\S]*?\]);/);
+      if (!m) return;
+      var next;
+      try { next = Function('"use strict";return (' + m[1] + ');')(); } catch (e) { return; }
+      if (!Array.isArray(next) || !next.length) return;
+      next = active(next);
+      var nextStr = JSON.stringify(next);
+      if (nextStr === shown) return;
+      // Preload the new images first so the screen never goes blank.
+      var left = next.length, failed = false;
+      next.forEach(function (s) {
+        var t = new Image();
+        t.onload = function () { if (--left === 0 && !failed) { shown = nextStr; build(next); } };
+        t.onerror = function () { failed = true; };
+        t.src = s.src;
+      });
+    })
+    .catch(function () {});
+}
+setInterval(checkForUpdates, CHECK_MINUTES * 60 * 1000);
+// Full screen on any click or remote OK press; hide the note once full screen.
+(function () {
+  var note = document.getElementById('fs-note');
+  function isFull() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+  function update() { note.classList.toggle('hide', isFull()); }
+  function goFull() {
+    if (isFull()) return;
+    var el = document.documentElement;
+    var req = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (req) { try { var p = req.call(el); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+  }
+  document.addEventListener('click', goFull);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ' || e.keyCode === 13) goFull();
+  });
+  document.addEventListener('fullscreenchange', update);
+  document.addEventListener('webkitfullscreenchange', update);
+  update();
+})();
+</script>
+</body>
+</html>
