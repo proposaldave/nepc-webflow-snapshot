@@ -1,0 +1,7 @@
+/* Keep the Junior Academy menu entry comfortable at smaller desktop widths. */
+@media(min-width:1200px) and (max-width:1399px) {
+ body[data-nepc-home] .navbar14_container { gap:18px; }
+ body[data-nepc-home] .navbar14_menu-links { gap:12px; }
+ body[data-nepc-home] .navbar14_menu-link-wrapper { gap:18px; }
+ body[data-nepc-home] .navbar14_link { font-size:10px; }
+}

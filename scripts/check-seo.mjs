@@ -52,7 +52,18 @@ for (const [route, values] of Object.entries(copy)) {
     assert(text(html).includes(q.name), `${route}: FAQ question not in page`);
     assert(text(html).includes(q.acceptedAnswer.text), `${route}: FAQ answer not in page`);
   }
-  if (!values.unlisted && !['/middleton/', '/rye/', '/founder-story/', '/gift-cards/'].includes(route)) {
+  if (route === '/junior-academy/') {
+    assert.deepEqual([...new Set(protectedLinks(html))].sort(), [
+      'https://app.courtreserve.com/Online/Events/Details/7432/Y6F6UEX7432974?resId=66398997',
+      'https://app.courtreserve.com/Online/Events/Details/7432/IR533H27432451?resId=66394958',
+      'https://app.courtreserve.com/Online/Events/Details/13164/4CYDUUN1316497?resId=66410395'
+    ].sort(), 'Junior Academy retains all three verified registration links');
+    assert.deepEqual(text(html).match(/\$[\d,.]+/g), [
+      '$163', '$180', '$48', '$53', '$163', '$180', '$48', '$53',
+      '$163', '$180', '$48', '$53'
+    ], 'Junior Academy retains verified package and drop-in prices');
+  }
+  if (!values.unlisted && !['/middleton/', '/rye/', '/founder-story/', '/gift-cards/', '/junior-academy/'].includes(route)) {
     const before = execFileSync('git', ['show', `4072e90:${relative}`], { cwd: root, encoding: 'utf8', maxBuffer: 5e6 });
     const expectedDestinations = new Set(protectedLinks(before));
     // Gift promotions now open the redesigned internal landing page. The
@@ -65,14 +76,6 @@ for (const [route, values] of Object.entries(copy)) {
     }
     // Find Your Play also links directly to the two existing club portals.
     // Keep the exact original embed/shop URLs and allow only these known additions.
-    if (route === '/coaching/') {
-      // Owner-supplied Winter 2027 Junior Academy registration pages.
-      for (const destination of [
-        'https://app.courtreserve.com/Online/Events/Details/7432/Y6F6UEX7432974?resId=66398997',
-        'https://app.courtreserve.com/Online/Events/Details/7432/IR533H27432451?resId=66394958',
-        'https://app.courtreserve.com/Online/Events/Details/13164/4CYDUUN1316497?resId=66410395'
-      ]) expectedDestinations.add(destination);
-    }
     if (route === '/calendar/') {
       expectedDestinations.add('https://app.courtreserve.com/Online/Portal/Index/13164');
       expectedDestinations.add('https://app.courtreserve.com/Online/Portal/Index/7432');
@@ -86,6 +89,7 @@ for (const [route, values] of Object.entries(copy)) {
         'https://widgets.courtreserve.com/Online/Public/EmbedCode/7432/47383',
         'https://widgets.courtreserve.com/Online/Public/EmbedCode/13164/47384'
       ]) expectedDestinations.add(destination);
+      for (const destination of ["https://app.courtreserve.com//online/publicbookings/7432?tab=explore&amp;eventId=2439548&amp;reservationId=65648028", "https://app.courtreserve.com//online/publicbookings/7432?tab=explore&amp;eventId=2439548&amp;reservationId=65644222", "https://app.courtreserve.com//online/publicbookings/7432?tab=explore&amp;eventId=2439548&amp;reservationId=65644223", "https://app.courtreserve.com//online/publicbookings/7432?tab=explore&amp;eventId=2439548&amp;reservationId=65644224", "https://app.courtreserve.com//online/publicbookings/13164?tab=explore&amp;eventId=2471530&amp;reservationId=66411085", "https://app.courtreserve.com//online/publicbookings/13164?tab=explore&amp;eventId=2471534&amp;reservationId=66411135"]) expectedDestinations.add(destination);
     }
     assert.deepEqual([...new Set(protectedLinks(html))].sort(), [...expectedDestinations].sort(), `${route}: booking/shop destinations changed`);
     // Current published plan prices. Monthly equivalents use annual / 12,
@@ -99,10 +103,6 @@ for (const [route, values] of Object.entries(copy)) {
       '$149', '$149', '$79', '$0', '$0', '$8', '$0', '$8',
       '$149', '$800', '$600', '$3,400', '$700', '$500',
       '$8', '$0', '$8', '$8.00', '$0', '$0', '$149', '$12', '$16'
-    ] : route === '/coaching/' ? [
-      '$163', '$180', '$48', '$53',
-      '$163', '$180', '$48', '$53',
-      '$156.40', '$173.40', '$46', '$51'
     ] : text(before).match(/\$[\d,.]+/g);
     assert.deepEqual(text(html).match(/\$[\d,.]+/g), expectedPrices, `${route}: prices changed`);
     if (route === '/membership/') {

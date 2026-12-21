@@ -46,6 +46,8 @@ if (existsSync(target)) {
   rmSync(target, { recursive: true, force: true });
 }
 
+// Keep production navigation and the preview in sync.
+normalizeNavigationInTree(source);
 copyDir(source, target);
 for (const file of walk(target).filter((path) => path.endsWith(".html"))) {
   rewriteHtml(file);

@@ -41,3 +41,20 @@
  .nepc-services .fv-junior-coach { min-height:0; }
  .fv-junior-help .fv-link { min-height:44px; display:inline-flex; align-items:center; }
 }
+
+/* Dedicated Junior Academy page and the early coaching-page highlight. */
+.fv-junior-page-intro { padding-block:24px 8px; }
+.nepc-services .fv-junior-breadcrumb { margin:0 0 12px; color:var(--home-muted); font-size:11px; }
+.fv-junior-breadcrumb a { color:var(--home-brand-blue); text-decoration:underline; text-underline-offset:3px; }
+.fv-junior-page-intro h1.nepc-keyword-heading { margin:0; font-size:13px; }
+.fv-junior-page .fv-juniors-section { padding-top:18px; }
+.fv-junior-feature-section { padding-top:8px; padding-bottom:32px; }
+.fv-junior-feature { display:grid; grid-template-columns:minmax(0,1fr) 260px; align-items:center; gap:32px; padding:26px 28px; border:1px solid var(--home-line); border-radius:18px; background:var(--home-ice); }
+.nepc-services .fv-junior-feature h2 { margin:8px 0 12px; font-size:30px; line-height:1.2; letter-spacing:-.035em; }
+.nepc-services .fv-junior-feature p:not(.fv-kicker) { max-width:620px; margin:0 0 18px; font-size:14px; line-height:1.65; }
+.fv-junior-feature .fv-button { font-size:12px; }
+@media(max-width:700px) {
+ .fv-junior-feature { grid-template-columns:1fr; gap:20px; padding:22px; }
+ .fv-junior-feature .fv-junior-photo { height:180px; }
+ .fv-junior-feature .fv-button { width:100%; justify-content:space-between; }
+}

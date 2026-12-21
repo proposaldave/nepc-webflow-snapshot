@@ -9,6 +9,7 @@ const topNav = [
   ["Our Clubs", "clubs"],
   ["Find Your Play", "calendar"],
   ["Lessons &amp; Coaching", "coaching"],
+  ["Junior Academy", "junior-academy"],
   ["Club Experiences", "community-events"],
   ["Contact", "contact"],
 ];
@@ -61,6 +62,9 @@ export function normalizeNavigationHtml(html) {
       `${opening}<a href="${basePath}/book-a-court/" class="button is-alternate is-small w-button">Book a Court</a><a href="${basePath}/new-to-pickle-ball/" class="button is-secondary is-alternate is-small w-button">New to Pickleball?</a></div>`)
     .replace(/<div class="w-layout-grid footer4_link-list">[\s\S]*?<\/div>/g, () =>
       `<div class="w-layout-grid footer4_link-list">${footerNav.map(item => footerAnchor(item, basePath, current)).join('')}</div>`);
+  if (updated.includes('navbar14_menu-links') && !updated.includes('nepc-juniors-navigation.css')) {
+    updated = updated.replace('</head>', `<link rel="stylesheet" href="${basePath}/assets/nepc-juniors-navigation.css?v=20261221-1"></head>`);
+  }
   // Keep the full promotion on the homepage only. Inner pages retain the
   // discreet Gift Cards footer link without interrupting their main task.
   if (!canonical || new URL(canonical[1]).pathname !== '/') {
