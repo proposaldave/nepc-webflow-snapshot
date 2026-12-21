@@ -1,0 +1,28 @@
+/* A clear account-creation guide, separate from booking a private court. */
+.fv-account-layout { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:70px; padding-block:55px; align-items:start; }
+.nepc-services.fv-account-page h1 { margin:12px 0 20px; max-width:14ch; font-size:44px; font-weight:750; line-height:1.1; letter-spacing:-.04em; color:#173d61; }
+.fv-account-intro > p:not(.fv-kicker) { margin:0; max-width:44ch; font-size:15px; line-height:1.75; }
+.fv-account-clubs { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:24px 0 16px; }
+.fv-account-clubs a { display:block; padding:17px 15px; border-radius:9px; background:#264f7f; color:#fff; text-decoration:none; }
+.fv-account-clubs a > span { display:block; margin-bottom:12px; font-size:12px; line-height:1.5; }
+.fv-account-clubs strong { display:flex; justify-content:space-between; align-items:center; gap:10px; color:var(--home-lime); font-size:12px; line-height:1.5; }
+.fv-account-clubs a:hover { background:#173d61; }
+.fv-account-intro > .fv-account-note { font-size:12px !important; line-height:1.7 !important; color:#526879; }
+.nepc-services .fv-account-guide > h2 { margin:0 0 18px; font-size:24px; line-height:1.3; letter-spacing:-.025em; color:#173d61; }
+.fv-account-steps { counter-reset:account-step; padding:0; margin:0; list-style:none; }
+.fv-account-steps li { display:flex; align-items:flex-start; gap:16px; padding:18px 0; border-top:1px solid #d7e2e9; }
+.fv-account-steps li::before { counter-increment:account-step; content:counter(account-step); display:grid; place-items:center; flex:none; width:30px; height:30px; margin-top:1px; border-radius:8px; background:var(--home-lime); color:#173d61; font-size:16px; font-weight:800; }
+.nepc-services .fv-account-page h3,.nepc-services .fv-account-steps h3,.nepc-services .fv-account-existing h3 { margin:0 0 7px; font-size:17px; line-height:1.4; letter-spacing:-.015em; color:#173d61; }
+.fv-account-steps p { margin:0; color:#526879; font-size:13px; line-height:1.7; }
+.fv-account-existing { padding:18px 20px; border:1px solid #d7e2e9; border-radius:10px; margin-top:10px; }
+.fv-account-existing p { margin:0; font-size:12px; line-height:1.7; }
+.fv-account-existing > div { display:flex; flex-wrap:wrap; gap:12px 25px; margin-top:12px; }
+.fv-account-existing a { display:inline-flex; align-items:center; gap:9px; min-height:32px; font-size:12px; font-weight:750; color:#0c4d85; text-underline-offset:4px; }
+.fv-account-next { display:flex; align-items:center; justify-content:space-between; gap:30px; border-top:1px solid #d7e2e9; padding-block:28px 45px; }
+.nepc-services .fv-account-next h2 { margin:8px 0 0; font-size:27px; color:#173d61; }
+.fv-account-next > div:last-child { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+.fv-account-next .fv-button { min-height:44px; padding:12px 15px; font-size:12px; }
+.fv-account-next .fv-link { display:inline-flex; align-items:center; gap:9px; padding:12px; font-size:12px; }
+@media(max-width:1100px) { .fv-account-layout { gap:35px; } .fv-account-clubs { grid-template-columns:1fr; } }
+@media(max-width:767px) { .fv-account-layout { grid-template-columns:1fr; gap:32px; padding-block:30px; } .nepc-services.fv-account-page h1 {font-size:37px;} .fv-account-clubs {grid-template-columns:1fr 1fr;} .fv-account-clubs a {padding:15px 12px;} .fv-account-clubs strong {font-size:11px;} .fv-account-next {flex-direction:column;align-items:flex-start;gap:18px;} }
+@media(max-width:359px) { .fv-account-clubs {grid-template-columns:1fr;} }

@@ -52,6 +52,14 @@ for (const [route, values] of Object.entries(copy)) {
     assert(text(html).includes(q.name), `${route}: FAQ question not in page`);
     assert(text(html).includes(q.acceptedAnswer.text), `${route}: FAQ answer not in page`);
   }
+  if (route === '/get-started/') {
+    assert.deepEqual([...new Set(protectedLinks(html))].sort(), [
+      'https://app.courtreserve.com/Online/Memberships/Public/7432',
+      'https://app.courtreserve.com/Online/Memberships/Public/13164',
+      'https://app.courtreserve.com/Online/Portal/Index/7432',
+      'https://app.courtreserve.com/Online/Portal/Index/13164'
+    ].sort(), 'Account guide retains verified registration and sign-in destinations');
+  }
   if (route === '/junior-academy/') {
     assert.deepEqual([...new Set(protectedLinks(html))].sort(), [
       'https://app.courtreserve.com/Online/Events/Details/7432/Y6F6UEX7432974?resId=66398997',
@@ -63,7 +71,7 @@ for (const [route, values] of Object.entries(copy)) {
       '$163', '$180', '$48', '$53'
     ], 'Junior Academy retains verified package and drop-in prices');
   }
-  if (!values.unlisted && !['/middleton/', '/rye/', '/founder-story/', '/gift-cards/', '/junior-academy/'].includes(route)) {
+  if (!values.unlisted && !['/middleton/', '/rye/', '/founder-story/', '/gift-cards/', '/junior-academy/', '/get-started/'].includes(route)) {
     const before = execFileSync('git', ['show', `4072e90:${relative}`], { cwd: root, encoding: 'utf8', maxBuffer: 5e6 });
     const expectedDestinations = new Set(protectedLinks(before));
     // Gift promotions now open the redesigned internal landing page. The

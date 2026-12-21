@@ -38,7 +38,7 @@
   "/coaching/": {
     "title": "Pickleball Lessons in Middleton & Rye | NEPC",
     "description": "Explore private pickleball lessons and group clinics at NEPC in Middleton, MA and Rye, NH. Meet our teaching professionals.",
-    "h1": "Pickleball Lessons & Coaching · Rye, NH & Middleton, MA"
+    "h1": "Pickleball Lessons & Coaching \u00b7 Rye, NH & Middleton, MA"
   },
   "/community-events/": {
     "title": "Pickleball Club Events in MA & NH | NEPC",
@@ -59,7 +59,7 @@
   "/": {
     "title": "Indoor Pickleball in Middleton, MA & Rye, NH | NEPC",
     "description": "Play indoor pickleball in Middleton, MA and Rye, NH. Explore court bookings, lessons, leagues and membership at NEPC. Easy to open up.",
-    "h1": "Indoor Pickleball · Rye, NH & Middleton, MA"
+    "h1": "Indoor Pickleball \u00b7 Rye, NH & Middleton, MA"
   },
   "/leagues/": {
     "title": "Competitive Pickleball Leagues in MA & NH | NEPC",
@@ -76,12 +76,12 @@
   "/membership/": {
     "title": "Pickleball Memberships in Middleton & Rye | NEPC",
     "description": "Explore Pink monthly, Blue and Burgundy annual pickleball memberships at NEPC in Middleton, MA and Rye, NH. Compare current benefits and pricing.",
-    "h1": "Pickleball Memberships · Rye, NH & Middleton, MA"
+    "h1": "Pickleball Memberships \u00b7 Rye, NH & Middleton, MA"
   },
   "/new-to-pickle-ball/": {
     "title": "Beginner Pickleball Classes in MA & NH | NEPC",
     "description": "Learn doubles pickleball with NEPC Quick Start classes in Middleton, MA and Rye, NH. Explore the beginner program.",
-    "h1": "Beginner Pickleball Classes · Rye, NH & Middleton, MA"
+    "h1": "Beginner Pickleball Classes \u00b7 Rye, NH & Middleton, MA"
   },
   "/private-events/": {
     "title": "Private Pickleball Events in MA & NH | NEPC",
@@ -138,6 +138,11 @@
   "/junior-academy/": {
     "title": "Junior Pickleball Academy in Rye & Middleton | NEPC",
     "description": "Explore junior pickleball programs at NEPC Rye and Middleton. Find age groups, schedules and registration for coached small-group sessions.",
-    "h1": "Junior Pickleball Academy · Rye, NH & Middleton, MA"
+    "h1": "Junior Pickleball Academy \u00b7 Rye, NH & Middleton, MA"
+  },
+  "/get-started/": {
+    "title": "Create Your NEPC CourtReserve Account | Rye & Middleton",
+    "description": "Create your NEPC account in CourtReserve. Choose Rye or Middleton, follow three simple steps and start exploring events, beginner classes and court bookings.",
+    "h1": "Create your NEPC account."
   }
 }
