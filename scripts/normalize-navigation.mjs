@@ -60,7 +60,7 @@ export function normalizeNavigationHtml(html) {
     .replace(/<div class="navbar14_menu-links">[\s\S]*?<\/div><div id="w-node/g, () =>
       `<div class="navbar14_menu-links">${topNav.map(item => navAnchor(item, basePath, current)).join('')}</div><div id="w-node`)
     .replace(/(<div\b[^>]*class="navbar14_button-wrapper"[^>]*>)[\s\S]*?<\/div>/g, (_match, opening) =>
-      `${opening}<a href="${basePath}/book-a-court/" class="button is-alternate is-small w-button">Book a Court</a><a href="${basePath}/get-started/" class="button is-secondary is-alternate is-small w-button">Create an Account</a></div>`)
+      `${opening}<a href="${basePath}/book-a-court/" class="button is-alternate is-small w-button">Book a Court</a><a href="${basePath}/get-started/" class="button is-secondary is-alternate is-small w-button">Get Started</a></div>`)
     .replace(/<div class="w-layout-grid footer4_link-list">[\s\S]*?<\/div>/g, () =>
       `<div class="w-layout-grid footer4_link-list">${footerNav.map(item => footerAnchor(item, basePath, current)).join('')}</div>`);
   if (updated.includes('navbar14_menu-links') && !updated.includes('nepc-juniors-navigation.css')) {
