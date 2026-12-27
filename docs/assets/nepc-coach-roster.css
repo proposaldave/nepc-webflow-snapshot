@@ -1,0 +1,47 @@
+/* Count only visible coaches so filtering keeps the last two rows balanced. */
+@media (min-width: 1001px) {
+  .nepc-roster {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .nepc-roster > article {
+    grid-column: span 2;
+  }
+  .nepc-roster > article:nth-child(3n + 1 of :not([hidden])):nth-last-child(4 of :not([hidden])),
+  .nepc-roster > article:nth-child(3n + 1 of :not([hidden])):nth-last-child(4 of :not([hidden])) ~ article {
+    grid-column: span 3;
+  }
+}
+@media (min-width: 701px) and (max-width: 1000px) {
+  .nepc-roster {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .nepc-roster > article {
+    grid-column: span 2;
+  }
+  .nepc-roster > article:nth-child(odd of :not([hidden])):nth-last-child(1 of :not([hidden])) {
+    grid-column: 2 / span 2;
+  }
+}
+@media (max-width: 440px) {
+  .fv-coaching-page [data-coach-controls] {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 6px;
+  }
+  .fv-coaching-page [data-coach-controls][hidden] {
+    display: none;
+  }
+  .fv-coaching-page [data-coach-controls] button {
+    padding-inline: 12px;
+  }
+  .nepc-roster .fv-coach {
+    padding: 16px;
+  }
+  .nepc-roster .fv-actions {
+    gap: 10px;
+  }
+  .nepc-roster .fv-actions .fv-button {
+    flex-basis: auto;
+    padding-inline: 12px;
+  }
+}

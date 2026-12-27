@@ -1,6 +1,6 @@
 # NEPC Webflow Update Package
 
-This package converts the Krista/Ryann requests into Webflow-ready changes without a redesign.
+This package contains the club's leagues and events updates for Webflow.
 
 ## What changed in the preview
 

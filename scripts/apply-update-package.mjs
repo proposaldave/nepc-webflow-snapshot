@@ -7,7 +7,7 @@ const dist = join(root, "dist");
 const pdfPath =
   "/assets/cdn.prod.website-files.com/67d7a7154f2e71cc1081b1bf/68e3fe82db64a2ba70c5b246_NEPC Corporate Events & Private Parties.pdf";
 const img = {
-  leagues: "/assets/cdn.prod.website-files.com/67d8ef9f47150547ee5f7682/69e7fd670276d194c03b043a_New_England_Pickleball_Club-partner-league-TV.jpg",
+  leagues: "/assets/nepc-photos/competitive-league-players-1280.webp",
   leagueCard: "/assets/cdn.prod.website-files.com/67d7a7154f2e71cc1081b1bf/6818c7d8b7e634aa6f4919f4_Join in a competitive league.webp",
   privateCourt: "/assets/cdn.prod.website-files.com/67d7a7154f2e71cc1081b1bf/6818c8a81376935f7beb1264_Book a private court.webp",
   social: "/assets/cdn.prod.website-files.com/67d7a7154f2e71cc1081b1bf/6818c7bfeff9dcdb05525cef_Sign up for a social play.webp",
@@ -263,7 +263,7 @@ function buildPages() {
         <div class="codex-kicker">Dedicated League Page</div>
         <h2>Seasonal league information now lives here.</h2>
         <p class="codex-rich">This page can be updated each season while keeping one consistent destination for players looking for competitive play.</p>
-        <div class="codex-actions"><a class="codex-button" href="mailto:ryann@nepclub.com">Email Ryann</a><a class="codex-button secondary" href="/calendar/">View Calendar</a></div>
+        <div class="codex-actions"><a class="codex-button" href="mailto:nepcleague@gmail.com">Email League Organizer</a><a class="codex-button secondary" href="/calendar/">View Calendar</a></div>
       </div>
     </div>
   </div>
@@ -286,7 +286,7 @@ ${eventLinks}`;
       "Weekly partner leagues and competitive formats for players who want organized match play at Rye and Middleton.",
       img.leagues,
       leagueBody,
-      cta("/calendar/", "View the club calendar", "mailto:ryann@nepclub.com", "Email Ryann"),
+      cta("/calendar/", "View the club calendar", "mailto:nepcleague@gmail.com", "Email League Organizer"),
     ),
   );
 
@@ -389,7 +389,7 @@ function buildWebflowPackage() {
     "webflow-update-package/README.md",
     `# NEPC Webflow Update Package
 
-This package converts the Krista/Ryann requests into Webflow-ready changes without a redesign.
+This package contains the club's leagues and events updates for Webflow.
 
 ## What changed in the preview
 
@@ -441,7 +441,7 @@ Seasonal league information now lives here instead of the calendar. This page ca
 
 CTA:
 - View the club calendar: /calendar/
-- Email Ryann: ryann@nepclub.com
+- Email League Organizer: nepcleague@gmail.com
 
 ## /private-events/
 

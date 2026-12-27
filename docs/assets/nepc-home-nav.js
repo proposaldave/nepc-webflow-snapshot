@@ -26,9 +26,12 @@
       button.click();
     }
   });
+  // Handle the open menu before Webflow consumes Escape on the toggle.
   document.addEventListener('keydown', (event) => {
     if (button.getAttribute('aria-expanded') !== 'true') return;
     if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
       setOpen(false);
       button.focus();
       return;
@@ -47,7 +50,7 @@
       event.preventDefault();
       button.focus();
     }
-  });
+  }, true);
   menu.addEventListener('click', (event) => {
     if (event.target.closest('a')) setOpen(false);
   });

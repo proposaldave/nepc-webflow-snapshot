@@ -77,6 +77,13 @@ for (const [route, values] of Object.entries(copy)) {
     // Gift promotions now open the redesigned internal landing page. The
     // original shop purchase URL is checked separately on /gift-cards/ above.
     expectedDestinations.delete('https://shop.newenglandpickleball.com/products/nepc-gift-card?utm_source=copyToPasteBoard&amp;utm_medium=product-links&amp;utm_content=web');
+    if (route === '/club-news/junior-academy-summer-camp/') {
+      // These five expired sessions now redirect to the generic club portal.
+      for (const id of ['ZOGOSAD13164853', 'GKGIRM113164984', 'ABYZ6CY131644', 'PZJ7CED1316453', 'M3FSLH613164909']) {
+        expectedDestinations.delete('https://app.courtreserve.com//Online/Events/Details/13164/' + id);
+      }
+      assert(html.includes('<a href="/junior-academy/">Explore current Junior Academy programs</a>'));
+    }
     if (['/community-events/', '/glow-in-the-dark/'].includes(route)) {
       // The owner explicitly retired this past event-details link. Glow now
       // presents the offered experience and event-inquiry path instead.

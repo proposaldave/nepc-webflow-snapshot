@@ -246,7 +246,7 @@
           "name": "I’m not seeing a class that’s relevant to me on your calendar, what should I do?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No worries, we got you! Just contact our front-desk or fill out this form to request a private lesson for you and up to 3 of your friends or family members."
+            "text": "Contact our front desk to request a private lesson for yourself and up to three friends or family members."
           }
         },
         {
@@ -254,7 +254,7 @@
           "name": "Do you offer private lessons?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, we do! Contact our front desk or fill out this form to request a private lesson—whether it’s one-on-one, semi-private, or group private—and we’ll pair you with one of our teaching professionals."
+            "text": "Yes. Contact our front desk for a one-on-one, semi-private or group lesson. We’ll help you find a teaching professional."
           }
         },
         {

@@ -1,0 +1,94 @@
+.fv-quickstart-page .fv-hero h1 {
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+.fv-quickstart-page .fv-photo img {
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-position: 50% 28%;
+}
+.fv-quickstart-page .fv-actions + .fv-actions { margin-top: 16px; }
+.fv-quickstart-page .fv-details .fv-calendar-embed { margin-top: 18px; padding: 0; }
+.fv-quickstart-page .fv-details summary {
+  display: list-item;
+  list-style-position: inside;
+}
+.fv-quickstart-page .fv-details summary::marker { color: var(--home-brand-blue); }
+.fv-quickstart-page .fv-hero .fv-actions .fv-button { gap: 12px; }
+@media (max-width: 359px) {
+  .fv-quickstart-page .fv-hero .fv-actions { flex-direction: column; }
+  .fv-quickstart-page .fv-hero .fv-actions .fv-button { flex-basis: auto; }
+}
+.nepc-lesson {
+  width: min(440px, calc(100% - 28px));
+  max-width: none;
+  max-height: 90vh;
+  max-height: 90dvh;
+  margin: auto;
+  padding: 26px;
+  border: none;
+  border-radius: 16px;
+  color: var(--home-ink);
+  background: #fff;
+  overscroll-behavior: contain;
+}
+.nepc-lesson::backdrop { background: rgb(10 35 57 / 60%); }
+html:has(.nepc-lesson[open]) { overflow: hidden; }
+.nepc-lesson button {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--home-ink);
+  background: var(--home-ice);
+  border-radius: 50%;
+}
+.nepc-lesson h2 {
+  margin: 0;
+  padding-right: 44px;
+  font: 800 24px/1.25 Raleway, Arial, sans-serif;
+  text-wrap: balance;
+}
+.nepc-lesson p {
+  margin: 12px 0 20px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--home-muted);
+}
+.nepc-lesson section {
+  border-top: 1px solid var(--home-line);
+  padding-top: 18px;
+}
+.nepc-lesson section + section { margin-top: 14px; }
+.nepc-lesson h3 {
+  margin: 0 0 10px;
+  font: 800 18px/1.25 Raleway, Arial, sans-serif;
+}
+.nepc-lesson a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  color: var(--home-brand-blue);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.nepc-lesson .nepc-lesson-email {
+  color: white;
+  background: var(--home-brand-blue);
+  border-radius: 8px;
+  text-decoration: none;
+}
+.nepc-lesson .nepc-lesson-email:hover { background: var(--home-ink); }
+.nepc-lesson section div { display: flex; justify-content: center; gap: 6px; }
+.nepc-lesson section div a { min-width: 68px; min-height: 48px; padding-inline: 6px; font-size: 15px; }
+.nepc-lesson section div a:hover { color: var(--home-ink); }
+@media (max-width: 380px) {
+  .nepc-lesson { padding: 20px; }
+  .nepc-lesson h2 { font-size: 21px; }
+}

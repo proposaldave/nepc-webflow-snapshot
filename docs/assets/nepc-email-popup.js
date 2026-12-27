@@ -144,6 +144,8 @@
 
   function show() {
     if (shown) return;
+    // A second dialog would capture Escape and focus during a lesson request.
+    if (document.querySelector('.nepc-lesson[open]')) { cleanupTriggers(); return; }
     shown = true;
     cleanupTriggers();
     if (!forced) store(KEY_LAST_SHOWN, String(Date.now()));

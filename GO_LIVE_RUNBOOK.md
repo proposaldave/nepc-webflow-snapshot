@@ -52,7 +52,7 @@ No CMS is required for launch.
 
 Launch with the static site first. Use Codex/GitHub updates for staff edits, homepage announcements, Club News, and league/event changes.
 
-Add a lightweight CMS later only if Krista, Ryann, or Mike need to publish edits without Dave/Codex. If that becomes necessary, use a Git-backed CMS such as Decap CMS so content edits still go through GitHub and deploy cleanly. Do not add a full backend CMS before launch.
+Add a lightweight CMS later only if club staff need to publish edits without Dave/Codex. If that becomes necessary, use a Git-backed CMS such as Decap CMS so content edits still go through GitHub and deploy cleanly. Do not add a full backend CMS before launch.
 
 ## Production Launch Steps
 

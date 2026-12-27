@@ -22,4 +22,4 @@ In Webflow CMS / Designer:
 
 ## Photo Needed
 
-Optional but recommended: a better current Academy hero photo featuring Ryann, Caleb, Ben, Greg, Dave, or another active NEPC pro working with players. The current preview uses an existing public Webflow photo so the page is no longer Cobi-forward.
+For future Academy photos, feature a current NEPC teaching pro working with players.

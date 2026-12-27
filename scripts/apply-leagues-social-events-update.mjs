@@ -279,7 +279,7 @@ function clubNewsSection() {
         "Six-week Junior Academy summer programming with clinics, open play, and a season-ending pizza party.",
       href: "/club-news/junior-academy-summer-camp/",
       image:
-        "/assets/cdn.prod.website-files.com/67d8ef9f47150547ee5f7682/69da5435d37be340625d3e76_New_England_Pickleball_Club-Junior_Academy-Summer_Camp.jpg",
+        "/assets/nepc-photos/nepc-rye-junior-clinic-960.webp",
     },
     {
       title: "New NEPC Partner Leagues",
@@ -287,7 +287,7 @@ function clubNewsSection() {
         "Partner league information for Middleton and Rye divisions, including schedules, registration, and contact details.",
       href: "/club-news/new-nepc-partner-leagues/",
       image:
-        "/assets/cdn.prod.website-files.com/67d8ef9f47150547ee5f7682/69e7fd670276d194c03b043a_New_England_Pickleball_Club-partner-league-TV.jpg",
+        "/assets/nepc-photos/competitive-league-players-1280.webp",
     },
   ];
 

@@ -16,7 +16,7 @@ Seasonal league information now lives here instead of the calendar. This page ca
 
 CTA:
 - View the club calendar: /calendar/
-- Email Ryann: ryann@nepclub.com
+- Email League Organizer: nepcleague@gmail.com
 
 ## /private-events/
 
