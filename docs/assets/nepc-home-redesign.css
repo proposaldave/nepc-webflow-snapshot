@@ -1328,3 +1328,8 @@ body[data-nepc-home] h1.nepc-keyword-heading { margin:0 0 12px; max-width:64ch; 
 .home-hero-actions .home-button.home-button-pink:focus-visible { background: #e2f87c; border-color: #c1dc33; color: var(--home-ink); }
 .home-hero-actions .home-button.home-button-pink:focus-visible { outline: 3px solid #0C4D85; outline-offset: 3px; }
 @media (max-width: 479px) { .home-hero-actions .home-button.home-button-pink { padding-left: 12px; padding-right: 12px; gap: 10px; } }
+
+/* Tagline "Long points, lasting friendships." is longer than the old one, so it runs smaller. */
+.nepc-home .home-hero .home-hero-title--tagline { font-size: clamp(38px, 4.1vw, 48px); }
+@media (min-width: 1200px) { .nepc-home .home-hero .home-hero-title--tagline { font-size: clamp(44px, 3.5vw, 76px); } }
+@media (max-width: 767px) { .nepc-home .home-hero .home-hero-title--tagline { font-size: clamp(36px, 10vw, 55px); } }
