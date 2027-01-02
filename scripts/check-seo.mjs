@@ -18,8 +18,8 @@ for (const [route, values] of Object.entries(copy)) {
   // The existing TV route intentionally displays a single graphic, without site chrome.
   const tvGraphics = {
     '/tv/middleton/': '/tv/middleton.png',
-    '/tv/rye/': '/tv/rye-memberships-2026-12-06c.png',
-    '/tv/middleton-pro-shop/': '/tv/middleton-memberships-2026-12-07.png'
+    '/tv/rye/': '/tv/rye-memberships-2027-01-02.png',
+    '/tv/middleton-pro-shop/': '/tv/middleton-memberships-2027-01-02.png'
   };
   const imageDisplay = Object.hasOwn(tvGraphics, route);
   if (imageDisplay) assert(values.unlisted && html.includes(tvGraphics[route]), 'TV display stays unlisted and retains its approved graphic');
